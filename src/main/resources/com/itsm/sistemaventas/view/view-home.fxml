@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="10">
+    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+
+    <Label text="¡Bienvenido!" styleClass="page-title"/>
+    <Label text="Tienes acceso total: administra usuarios, empleados, inventario y ventas."
+           styleClass="page-subtitle"/>
+
+    <Label text="Accesos rápidos" styleClass="section-title">
+        <VBox.margin><Insets top="18" bottom="4"/></VBox.margin>
+    </Label>
+
+    <FlowPane hgap="18" vgap="18">
+        <VBox styleClass="card" spacing="6">
+            <Label text="Productos" styleClass="card-title"/>
+            <Label text="0 registros" styleClass="card-text"/>
+        </VBox>
+        <VBox styleClass="card" spacing="6">
+            <Label text="Categorías" styleClass="card-title"/>
+            <Label text="0 registros" styleClass="card-text"/>
+        </VBox>
+        <VBox styleClass="card" spacing="6">
+            <Label text="Clientes" styleClass="card-title"/>
+            <Label text="0 registros" styleClass="card-text"/>
+        </VBox>
+        <VBox styleClass="card" spacing="6">
+            <Label text="Ventas" styleClass="card-title"/>
+            <Label text="0 registros" styleClass="card-text"/>
+        </VBox>
+        <VBox styleClass="card" spacing="6">
+            <Label text="Detalle de venta" styleClass="card-title"/>
+            <Label text="0 registros" styleClass="card-text"/>
+        </VBox>
+        <VBox styleClass="card" spacing="6">
+            <Label text="Empleados" styleClass="card-title"/>
+            <Label text="0 registros" styleClass="card-text"/>
+        </VBox>
+        <VBox styleClass="card" spacing="6">
+            <Label text="Usuarios" styleClass="card-title"/>
+            <Label text="0 registros" styleClass="card-text"/>
+        </VBox>
+    </FlowPane>
+</VBox>

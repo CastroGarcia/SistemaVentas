@@ -1,0 +1,85 @@
+package com.itsm.sistemaventas.controller;
+
+import com.itsm.sistemaventas.DAO.UsersDAO;
+import com.itsm.sistemaventas.database.ConexionDB;
+import com.itsm.sistemaventas.model.Users;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.SQLException;
+
+public class LoginController {
+
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private Label errorLabel;
+    @FXML private Button loginButton;
+
+    @FXML
+    private void onLogin() {
+        String username = usernameField.getText().trim();
+        String password = passwordField.getText();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            showError("Ingresa tu usuario y contraseña.");
+            return;
+        }
+
+        Users user;
+        try (Connection con = ConexionDB.getConnection()) {
+            UsersDAO dao = new UsersDAO(con);
+            user = dao.login(username, password);
+
+            if (user != null) {
+                dao.updateLastLogin(user.getUser_id());
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            showError("No se pudo conectar a la base de datos.");
+            return;
+        }
+
+        if (user == null) {
+            showError("Usuario o contraseña incorrectos.");
+            return;
+        }
+
+        openMainWindow(user.getUsername(), user.getRole());
+    }
+
+    private void openMainWindow(String username, String role) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/itsm/sistemaventas/view/view-main.fxml"));
+            Parent root = loader.load();
+
+            MainController controller = loader.getController();
+            controller.setUser(username, role);
+
+            Stage stage = (Stage) loginButton.getScene().getWindow();
+            stage.setScene(new Scene(root, 1100, 680));
+            stage.setTitle("Sistema de Ventas");
+            stage.setMinWidth(900);
+            stage.setMinHeight(560);
+            stage.centerOnScreen();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showError("No se pudo abrir la ventana principal.");
+        }
+    }
+
+    private void showError(String message) {
+        errorLabel.setText(message);
+        errorLabel.setVisible(true);
+        errorLabel.setManaged(true);
+    }
+}

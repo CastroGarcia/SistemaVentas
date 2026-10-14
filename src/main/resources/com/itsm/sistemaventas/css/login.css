@@ -1,0 +1,72 @@
+.login-root {
+    -fx-background-color: #f5f6fb;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 18;
+    -fx-padding: 36 32 32 32;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 24, 0.1, 0, 6);
+}
+
+.logo {
+    -fx-background-color: #7f86d9;
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-min-width: 56;
+    -fx-min-height: 56;
+    -fx-alignment: CENTER;
+}
+
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #232640;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #7b8099;
+    -fx-padding: 0 0 10 0;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3d4260;
+}
+
+.input {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d8dbeb;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
+    -fx-font-size: 14px;
+}
+
+.input:focused {
+    -fx-border-color: #7f86d9;
+    -fx-effect: dropshadow(gaussian, rgba(127,134,217,0.30), 8, 0.2, 0, 0);
+}
+
+.error-label {
+    -fx-text-fill: #d64545;
+    -fx-font-size: 12px;
+}
+
+.login-button {
+    -fx-background-color: #7f86d9;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 11 0;
+    -fx-cursor: hand;
+}
+
+.login-button:hover { -fx-background-color: #6e75c9; }
+.login-button:pressed { -fx-background-color: #5f66b8; }

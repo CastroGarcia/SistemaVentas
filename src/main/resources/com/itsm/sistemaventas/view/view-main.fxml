@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.itsm.sistemaventas.controller.MainController"
+            stylesheets="@../css/main.css" styleClass="root-pane"
+            prefWidth="1100" prefHeight="680">
+
+    <fx:define>
+        <ToggleGroup fx:id="navGroup"/>
+    </fx:define>
+
+    <!-- ============ BARRA LATERAL ============ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240" spacing="14">
+            <padding><Insets top="18" right="14" bottom="18" left="14"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="SV" styleClass="logo"/>
+                <Label text="Ventas" styleClass="brand-name"/>
+            </HBox>
+
+            <HBox styleClass="user-card" alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="avatarLabel" text="A" styleClass="avatar"/>
+                <VBox spacing="2">
+                    <Label fx:id="userNameLabel" text="admin" styleClass="user-name"/>
+                    <Label fx:id="userRoleLabel" text="Administrador" styleClass="user-role"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MENÚ" styleClass="section-label"/>
+
+            <VBox spacing="6">
+                <ToggleButton text="⌂   Inicio" toggleGroup="$navGroup" selected="true"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="home"/></userData>
+                </ToggleButton>
+                <ToggleButton text="▣   Productos" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="product"/></userData>
+                </ToggleButton>
+                <ToggleButton text="▤   Categorías" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="category"/></userData>
+                </ToggleButton>
+                <ToggleButton text="☻   Clientes" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="customer"/></userData>
+                </ToggleButton>
+                <ToggleButton text="▯   Ventas" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="sale"/></userData>
+                </ToggleButton>
+                <ToggleButton text="☰   Detalle de venta" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="sale-detail"/></userData>
+                </ToggleButton>
+                <ToggleButton text="♟   Empleados" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="employee"/></userData>
+                </ToggleButton>
+                <ToggleButton text="⚿   Usuarios" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="user"/></userData>
+                </ToggleButton>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="⏻   Cerrar sesión" styleClass="logout-button"
+                    maxWidth="Infinity" onAction="#onLogout"/>
+        </VBox>
+    </left>
+
+    <!-- ============ CONTENIDO CENTRAL ============ -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+</BorderPane>

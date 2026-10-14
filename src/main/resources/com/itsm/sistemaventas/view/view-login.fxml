@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.itsm.sistemaventas.controller.LoginController"
+           stylesheets="@../css/login.css" styleClass="login-root"
+           prefWidth="460" prefHeight="560">
+
+    <VBox styleClass="login-card" alignment="CENTER" spacing="14" maxWidth="340" maxHeight="-Infinity">
+
+        <Label text="SV" styleClass="logo"/>
+        <Label text="Sistema de Ventas" styleClass="title"/>
+        <Label text="Inicia sesión para continuar" styleClass="subtitle"/>
+
+        <VBox spacing="6" styleClass="field-group">
+            <Label text="Usuario" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Ingresa tu usuario" styleClass="input"/>
+        </VBox>
+
+        <VBox spacing="6" styleClass="field-group">
+            <Label text="Contraseña" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Ingresa tu contraseña" styleClass="input"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-label" managed="false" visible="false"/>
+
+        <Button fx:id="loginButton" text="Iniciar sesión" styleClass="login-button"
+                defaultButton="true" maxWidth="Infinity" onAction="#onLogin"/>
+    </VBox>
+</StackPane>
