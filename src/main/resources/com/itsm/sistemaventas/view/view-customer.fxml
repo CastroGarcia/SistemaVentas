@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.itsm.sistemaventas.controller.CustomersController" spacing="16">
+    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="Clientes" styleClass="page-title"/>
+            <Label fx:id="countLabel" text="0 registros" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Buscar..." styleClass="search-field" prefWidth="260"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="+  Nuevo" styleClass="btn-primary" onAction="#onNew"/>
+        <Button text="Modificar" styleClass="btn-secondary" onAction="#onEdit"/>
+        <Button text="Eliminar" styleClass="btn-danger" onAction="#onDelete"/>
+        <Button text="↻  Actualizar" styleClass="btn-ghost" onAction="#onRefresh"/>
+    </HBox>
+
+    <TableView fx:id="customersTable" VBox.vgrow="ALWAYS">
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" minWidth="50" maxWidth="80"/>
+            <TableColumn fx:id="nameColumn" text="Nombre" minWidth="150"/>
+            <TableColumn fx:id="emailColumn" text="Correo" minWidth="150"/>
+            <TableColumn fx:id="phoneColumn" text="Teléfono" minWidth="100"/>
+            <TableColumn fx:id="addressColumn" text="Dirección" minWidth="150"/>
+            <TableColumn fx:id="registrationColumn" text="Registro" minWidth="100"/>
+            <TableColumn fx:id="activeColumn" text="Estado" minWidth="80" maxWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>

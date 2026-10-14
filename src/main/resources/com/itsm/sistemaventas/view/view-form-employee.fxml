@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.itsm.sistemaventas.controller.EmployeeFormController"
+      stylesheets="@../css/main.css" styleClass="form-root" spacing="14" prefWidth="420">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <Label fx:id="titleLabel" text="Nuevo empleado" styleClass="form-title"/>
+
+    <HBox spacing="12">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Nombre" styleClass="field-label"/>
+            <TextField fx:id="firstNameField" promptText="Ej. Juan" styleClass="input"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Apellido" styleClass="field-label"/>
+            <TextField fx:id="lastNameField" promptText="Ej. Pérez" styleClass="input"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="6">
+        <Label text="Puesto" styleClass="field-label"/>
+        <TextField fx:id="positionField" promptText="Ej. Vendedor" styleClass="input"/>
+    </VBox>
+
+    <HBox spacing="12">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Teléfono" styleClass="field-label"/>
+            <TextField fx:id="phoneField" promptText="Opcional" styleClass="input"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Salario" styleClass="field-label"/>
+            <TextField fx:id="salaryField" promptText="Ej. 8500.00" styleClass="input"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="6">
+        <Label text="Correo electrónico" styleClass="field-label"/>
+        <TextField fx:id="emailField" promptText="Opcional" styleClass="input"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Fecha de contratación" styleClass="field-label"/>
+        <DatePicker fx:id="hireDatePicker" maxWidth="Infinity" styleClass="input"/>
+    </VBox>
+
+    <CheckBox fx:id="activeCheck" text="Empleado activo" selected="true"/>
+
+    <Label fx:id="errorLabel" styleClass="error-label" managed="false" visible="false" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cancelar" styleClass="btn-ghost" cancelButton="true" onAction="#onCancel"/>
+        <Button text="Guardar" styleClass="btn-primary" defaultButton="true" onAction="#onSave"/>
+    </HBox>
+</VBox>

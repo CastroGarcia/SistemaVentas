@@ -108,3 +108,129 @@
 
 .card-title { -fx-text-fill: #232640; -fx-font-size: 15px; -fx-font-weight: bold; }
 .card-text { -fx-text-fill: #7b8099; -fx-font-size: 12px; }
+
+/* =====================================================
+   Pantallas de datos: búsqueda, botones, tabla, formulario
+   ===================================================== */
+
+.search-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d8dbeb;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+    -fx-text-fill: #232640;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.search-field:focused { -fx-border-color: #7f86d9; }
+
+.btn-primary, .btn-secondary, .btn-danger, .btn-ghost {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 9 18;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.btn-primary { -fx-background-color: #7f86d9; -fx-text-fill: white; }
+.btn-primary:hover { -fx-background-color: #6e75c9; }
+.btn-primary:pressed { -fx-background-color: #5f66b8; }
+
+.btn-secondary { -fx-background-color: #eceefa; -fx-text-fill: #5f66b8; }
+.btn-secondary:hover { -fx-background-color: #e0e3f7; }
+
+.btn-danger {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f0b8b8;
+    -fx-text-fill: #d64545;
+}
+.btn-danger:hover { -fx-background-color: #fdeeee; }
+
+.btn-ghost {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d8dbeb;
+    -fx-text-fill: #3d4260;
+}
+.btn-ghost:hover { -fx-background-color: #f5f6fb; }
+
+/* ---------- Tabla ---------- */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-border-color: #e4e6f2;
+    -fx-border-radius: 14;
+    -fx-padding: 1;
+    -fx-control-inner-background: #ffffff;
+    -fx-control-inner-background-alt: #fafaff;
+    -fx-table-cell-border-color: transparent;
+    -fx-selection-bar: #dfe2f7;
+    -fx-selection-bar-non-focused: #e6e8f8;
+    -fx-selection-bar-text: #232640;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.table-view .column-header-background { -fx-background-color: #f5f6fb; -fx-background-radius: 13 13 0 0; }
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 42;
+    -fx-border-color: transparent transparent #e4e6f2 transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #7b8099;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-row-cell { -fx-cell-size: 44; -fx-border-color: transparent; }
+.table-row-cell:filled:hover { -fx-background-color: #eceefa; }
+.table-row-cell:filled:selected { -fx-background-color: #dfe2f7; }
+
+.table-cell {
+    -fx-text-fill: #3d4260;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12;
+}
+
+.table-view .placeholder .label { -fx-text-fill: #9a9fb8; -fx-font-size: 13px; }
+
+/* ---------- Formulario (ventana Nuevo / Modificar) ---------- */
+.form-root { -fx-background-color: #ffffff; -fx-font-family: "Segoe UI", sans-serif; }
+.form-title { -fx-text-fill: #232640; -fx-font-size: 20px; -fx-font-weight: bold; }
+
+.field-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3d4260; }
+
+.input {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d8dbeb;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 9 12;
+    -fx-font-size: 13px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.input:focused { -fx-border-color: #7f86d9; }
+.combo-box.input { -fx-padding: 3 4; }
+
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #eceefa;
+    -fx-text-fill: #232640;
+}
+
+.error-label { -fx-text-fill: #d64545; -fx-font-size: 12px; }
+
+/* ---------- DatePicker (formulario de empleados) ---------- */
+.date-picker.input { -fx-padding: 3 4; }
+.date-picker-popup { -fx-accent: #7f86d9; }

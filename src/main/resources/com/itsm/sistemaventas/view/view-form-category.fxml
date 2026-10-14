@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.itsm.sistemaventas.controller.CategoryFormController"
+      stylesheets="@../css/main.css" styleClass="form-root" spacing="14" prefWidth="380">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <Label fx:id="titleLabel" text="Nueva categoría" styleClass="form-title"/>
+
+    <VBox spacing="6">
+        <Label text="Nombre" styleClass="field-label"/>
+        <TextField fx:id="nameField" promptText="Ej. Bebidas" styleClass="input"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Descripción" styleClass="field-label"/>
+        <TextField fx:id="descriptionField" promptText="Opcional" styleClass="input"/>
+    </VBox>
+
+    <CheckBox fx:id="activeCheck" text="Categoría activa" selected="true"/>
+
+    <Label fx:id="errorLabel" styleClass="error-label" managed="false" visible="false" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cancelar" styleClass="btn-ghost" cancelButton="true" onAction="#onCancel"/>
+        <Button text="Guardar" styleClass="btn-primary" defaultButton="true" onAction="#onSave"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.itsm.sistemaventas.controller.ProductFormController"
+      stylesheets="@../css/main.css" styleClass="form-root" spacing="14" prefWidth="420">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <Label fx:id="titleLabel" text="Nuevo producto" styleClass="form-title"/>
+
+    <HBox spacing="12">
+        <VBox spacing="6" prefWidth="140">
+            <Label text="Código" styleClass="field-label"/>
+            <TextField fx:id="codeField" promptText="Ej. P-001" styleClass="input"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Nombre" styleClass="field-label"/>
+            <TextField fx:id="nameField" promptText="Ej. Refresco 600 ml" styleClass="input"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="6">
+        <Label text="Descripción" styleClass="field-label"/>
+        <TextField fx:id="descriptionField" promptText="Opcional" styleClass="input"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Categoría" styleClass="field-label"/>
+        <ComboBox fx:id="categoryCombo" promptText="Selecciona una categoría" maxWidth="Infinity" styleClass="input"/>
+    </VBox>
+
+    <HBox spacing="12">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Precio unitario" styleClass="field-label"/>
+            <TextField fx:id="priceField" promptText="Ej. 25.50" styleClass="input"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Stock" styleClass="field-label"/>
+            <TextField fx:id="stockField" promptText="0" styleClass="input"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Stock mínimo" styleClass="field-label"/>
+            <TextField fx:id="minStockField" promptText="5" styleClass="input"/>
+        </VBox>
+    </HBox>
+
+    <CheckBox fx:id="activeCheck" text="Producto activo" selected="true"/>
+
+    <Label fx:id="errorLabel" styleClass="error-label" managed="false" visible="false" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cancelar" styleClass="btn-ghost" cancelButton="true" onAction="#onCancel"/>
+        <Button text="Guardar" styleClass="btn-primary" defaultButton="true" onAction="#onSave"/>
+    </HBox>
+</VBox>
