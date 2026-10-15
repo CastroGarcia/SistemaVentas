@@ -11,7 +11,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/com/itsm/sistemaventas/view/view-login.fxml"));
-        Scene scene = new Scene(loader.load(), 460, 560);
+        Scene scene = new Scene(loader.load(), 1000, 640);
         stage.setTitle("Login");
         stage.setScene(scene);
         stage.show();
