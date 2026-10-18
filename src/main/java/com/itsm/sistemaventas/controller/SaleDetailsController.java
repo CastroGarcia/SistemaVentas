@@ -3,6 +3,10 @@ package com.itsm.sistemaventas.controller;
 import com.itsm.sistemaventas.DAO.ProductsDAO;
 import com.itsm.sistemaventas.DAO.SaleDetailsDAO;
 import com.itsm.sistemaventas.database.ConexionDB;
+import com.itsm.sistemaventas.security.Action;
+import com.itsm.sistemaventas.security.Resource;
+import com.itsm.sistemaventas.security.Session;
+import com.itsm.sistemaventas.security.UiGuard;
 import com.itsm.sistemaventas.model.Products;
 import com.itsm.sistemaventas.model.SaleDetails;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -18,6 +22,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -40,6 +45,9 @@ public class SaleDetailsController {
 
     @FXML private Label countLabel;
     @FXML private TextField searchField;
+    @FXML private Button newButton;
+    @FXML private Button editButton;
+    @FXML private Button deleteButton;
     @FXML private TableView<SaleDetails> detailsTable;
     @FXML private TableColumn<SaleDetails, Integer> idColumn;
     @FXML private TableColumn<SaleDetails, Integer> saleColumn;
@@ -55,6 +63,7 @@ public class SaleDetailsController {
 
     @FXML
     public void initialize() {
+        UiGuard.applyCrud(Resource.SALE_DETAILS, newButton, editButton, deleteButton);
         idColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getSale_detail_id()));
         saleColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getSale_id()));
         productColumn.setCellValueFactory(c ->
@@ -143,6 +152,7 @@ public class SaleDetailsController {
 
     @FXML
     private void onNew() {
+        if (!Session.can(Resource.SALE_DETAILS, Action.CREATE)) return;
         List<Products> products = loadProductsForForm();
         if (products == null) return;
 
@@ -170,6 +180,7 @@ public class SaleDetailsController {
 
     @FXML
     private void onEdit() {
+        if (!Session.can(Resource.SALE_DETAILS, Action.UPDATE)) return;
         SaleDetails selected = detailsTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Modificar", "Selecciona un detalle de la tabla.");
@@ -196,6 +207,7 @@ public class SaleDetailsController {
 
     @FXML
     private void onDelete() {
+        if (!Session.can(Resource.SALE_DETAILS, Action.DELETE)) return;
         SaleDetails selected = detailsTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Eliminar", "Selecciona un detalle de la tabla.");

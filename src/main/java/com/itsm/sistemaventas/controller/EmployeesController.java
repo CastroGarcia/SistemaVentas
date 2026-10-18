@@ -2,6 +2,10 @@ package com.itsm.sistemaventas.controller;
 
 import com.itsm.sistemaventas.DAO.EmployeesDAO;
 import com.itsm.sistemaventas.database.ConexionDB;
+import com.itsm.sistemaventas.security.Action;
+import com.itsm.sistemaventas.security.Resource;
+import com.itsm.sistemaventas.security.Session;
+import com.itsm.sistemaventas.security.UiGuard;
 import com.itsm.sistemaventas.model.Employees;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -16,6 +20,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -38,6 +43,9 @@ public class EmployeesController {
 
     @FXML private Label countLabel;
     @FXML private TextField searchField;
+    @FXML private Button newButton;
+    @FXML private Button editButton;
+    @FXML private Button deleteButton;
     @FXML private TableView<Employees> employeesTable;
     @FXML private TableColumn<Employees, Integer> idColumn;
     @FXML private TableColumn<Employees, String> nameColumn;
@@ -54,6 +62,7 @@ public class EmployeesController {
 
     @FXML
     public void initialize() {
+        UiGuard.applyCrud(Resource.EMPLOYEES, newButton, editButton, deleteButton);
         idColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getEmployee_id()));
         nameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getFullName()));
         positionColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getPosition()));
@@ -147,6 +156,7 @@ public class EmployeesController {
 
     @FXML
     private void onNew() {
+        if (!Session.can(Resource.EMPLOYEES, Action.CREATE)) return;
         Employees newEmployee = showForm(null);
         if (newEmployee == null) return;
 
@@ -165,6 +175,7 @@ public class EmployeesController {
 
     @FXML
     private void onEdit() {
+        if (!Session.can(Resource.EMPLOYEES, Action.UPDATE)) return;
         Employees selected = employeesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Modificar", "Selecciona un empleado de la tabla.");
@@ -189,6 +200,7 @@ public class EmployeesController {
 
     @FXML
     private void onDelete() {
+        if (!Session.can(Resource.EMPLOYEES, Action.DELETE)) return;
         Employees selected = employeesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Eliminar", "Selecciona un empleado de la tabla.");

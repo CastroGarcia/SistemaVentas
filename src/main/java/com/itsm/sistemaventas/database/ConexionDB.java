@@ -1,38 +1,68 @@
 package com.itsm.sistemaventas.database;
 
+import com.itsm.sistemaventas.security.Role;
+import com.itsm.sistemaventas.security.Session;
+
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
+
 
 public class ConexionDB {
 
-    // Datos de conexión a Aiven
-    private static final String HOST = "sales-db-castro-be12.h.aivencloud.com";
-    private static final String PUERTO = "13386";
-    private static final String BD = "sales_system";
-    private static final String USUARIO = "avnadmin";
-    private static final String PASSWORD = "AVNS_X4XuPw8w1f7Fjl3_mcy";
+    private static final String CONFIG_FILE = "/db.properties";
 
-    // Construcción de la URL de conexión usando SSL (requerido por Aiven)
-    private static final String URL = "jdbc:mysql://" + HOST + ":" + PUERTO + "/" + BD + "?sslMode=REQUIRED";
+    private static final String LOGIN_PROFILE = "login";
 
-    // Devuelve una conexión nueva
+    private static Properties config;   // se carga la primera vez que se necesita
+
+    /**
+     * Conexión con el usuario de BD del rol que inició sesión.
+     * Si todavía no hay sesión (pantalla de login) usa el perfil "login".
+     */
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USUARIO, PASSWORD);
+        Role role = Session.getRole();
+        return open(role == null ? LOGIN_PROFILE : role.dbKey());
     }
 
-    public static void main(String[] args) {
-        System.out.println("Intentando conectar a la base de datos...");
+    /** Conexión mínima para validar usuario y contraseña en el login. */
+    public static Connection getLoginConnection() throws SQLException {
+        return open(LOGIN_PROFILE);
+    }
 
-        try (Connection conexion = getConnection()) {
-            if (conexion != null && !conexion.isClosed()) {
-                System.out.println("Conectado a la base de datos " + BD);
+    private static Connection open(String profile) throws SQLException {
+        Properties cfg = loadConfig();
+
+        String user = cfg.getProperty("db." + profile + ".user");
+        String password = cfg.getProperty("db." + profile + ".password");
+        if (user == null || user.isBlank() || password == null || password.isBlank()
+                || password.equals("CAMBIAR")) {
+            throw new SQLException("Falta configurar db." + profile + ".user / db." + profile
+                    + ".password en db.properties");
+        }
+
+        // SSL es obligatorio en Aiven
+        String url = "jdbc:mysql://" + cfg.getProperty("db.host") + ":" + cfg.getProperty("db.port")
+                + "/" + cfg.getProperty("db.name") + "?sslMode=REQUIRED";
+        return DriverManager.getConnection(url, user, password);
+    }
+
+    private static synchronized Properties loadConfig() throws SQLException {
+        if (config != null) return config;
+
+        try (InputStream in = ConexionDB.class.getResourceAsStream(CONFIG_FILE)) {
+            if (in == null) {
+                throw new SQLException("No se encontró db.properties en src/main/resources. ");
             }
-        } catch (SQLException e) {
-            System.out.println("Error al conectar a la base de datos " + BD);
-            System.out.println("Mensaje: " + e.getMessage());
-            System.out.println("Codigo de error SQL: " + e.getErrorCode());
+            Properties props = new Properties();
+            props.load(in);
+            config = props;
+            return config;
+        } catch (IOException e) {
+            throw new SQLException("No se pudo leer db.properties: " + e.getMessage(), e);
         }
     }
-
 }

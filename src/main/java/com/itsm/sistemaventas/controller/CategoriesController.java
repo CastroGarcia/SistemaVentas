@@ -2,6 +2,10 @@ package com.itsm.sistemaventas.controller;
 
 import com.itsm.sistemaventas.DAO.CategoriesDAO;
 import com.itsm.sistemaventas.database.ConexionDB;
+import com.itsm.sistemaventas.security.Action;
+import com.itsm.sistemaventas.security.Resource;
+import com.itsm.sistemaventas.security.Session;
+import com.itsm.sistemaventas.security.UiGuard;
 import com.itsm.sistemaventas.model.Categories;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -16,6 +20,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -38,6 +43,9 @@ public class CategoriesController {
 
     @FXML private Label countLabel;
     @FXML private TextField searchField;
+    @FXML private Button newButton;
+    @FXML private Button editButton;
+    @FXML private Button deleteButton;
     @FXML private TableView<Categories> categoriesTable;
     @FXML private TableColumn<Categories, Integer> idColumn;
     @FXML private TableColumn<Categories, String> nameColumn;
@@ -51,6 +59,7 @@ public class CategoriesController {
 
     @FXML
     public void initialize() {
+        UiGuard.applyCrud(Resource.CATEGORIES, newButton, editButton, deleteButton);
         idColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getCategory_id()));
         nameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getName()));
         descriptionColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(dash(c.getValue().getDescription())));
@@ -140,6 +149,7 @@ public class CategoriesController {
 
     @FXML
     private void onNew() {
+        if (!Session.can(Resource.CATEGORIES, Action.CREATE)) return;
         Categories newCategory = showForm(null);
         if (newCategory == null) return;
 
@@ -158,6 +168,7 @@ public class CategoriesController {
 
     @FXML
     private void onEdit() {
+        if (!Session.can(Resource.CATEGORIES, Action.UPDATE)) return;
         Categories selected = categoriesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Modificar", "Selecciona una categoría de la tabla.");
@@ -182,6 +193,7 @@ public class CategoriesController {
 
     @FXML
     private void onDelete() {
+        if (!Session.can(Resource.CATEGORIES, Action.DELETE)) return;
         Categories selected = categoriesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Eliminar", "Selecciona una categoría de la tabla.");

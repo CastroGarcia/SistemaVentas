@@ -18,10 +18,10 @@
     </HBox>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Button text="+  Nueva" styleClass="btn-primary" onAction="#onNew"/>
-        <Button text="Modificar" styleClass="btn-secondary" onAction="#onEdit"/>
-        <Button text="Ver detalle" styleClass="btn-secondary" onAction="#onViewDetails"/>
-        <Button text="Eliminar" styleClass="btn-danger" onAction="#onDelete"/>
+        <Button fx:id="newButton" text="+  Nueva" styleClass="btn-primary" onAction="#onNew"/>
+        <Button fx:id="editButton" text="Modificar" styleClass="btn-secondary" onAction="#onEdit"/>
+        <Button fx:id="viewDetailsButton" text="Ver detalle" styleClass="btn-secondary" onAction="#onViewDetails"/>
+        <Button fx:id="deleteButton" text="Eliminar" styleClass="btn-danger" onAction="#onDelete"/>
         <Button text="↻  Actualizar" styleClass="btn-ghost" onAction="#onRefresh"/>
     </HBox>
 
