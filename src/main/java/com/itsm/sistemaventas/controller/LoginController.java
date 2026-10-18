@@ -19,13 +19,45 @@ import java.sql.SQLException;
 
 public class LoginController {
 
+    // TEMPORAL (solo mientras se trabaja el diseño): con true se entra a la ventana principal
+    // sin validar usuario/contraseña y sin conectarse a la BD. Poner en false para volver al login real.
+    private static final boolean MODO_DISENO = false;
+
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
+    @FXML private TextField passwordVisibleField;   // misma contraseña, en texto visible (botón Mostrar/Ocultar)
+    @FXML private Button togglePasswordButton;
     @FXML private Label errorLabel;
     @FXML private Button loginButton;
 
     @FXML
+    public void initialize() {
+        passwordVisibleField.textProperty().bindBidirectional(passwordField.textProperty());
+    }
+
+    @FXML
+    private void onTogglePassword() {
+        boolean show = !passwordVisibleField.isVisible();
+        passwordVisibleField.setVisible(show);
+        passwordVisibleField.setManaged(show);
+        passwordField.setVisible(!show);
+        passwordField.setManaged(!show);
+        togglePasswordButton.setText(show ? "Ocultar" : "Mostrar");
+
+        TextField active = show ? passwordVisibleField : passwordField;
+        active.requestFocus();
+        active.positionCaret(active.getText().length());
+    }
+
+    @FXML
     private void onLogin() {
+        // TEMPORAL: acceso directo para ver el diseño (ver MODO_DISENO)
+        if (MODO_DISENO) {
+            String name = usernameField.getText().trim();
+            openMainWindow(name.isEmpty() ? "admin" : name, "admin");
+            return;
+        }
+
         String username = usernameField.getText().trim();
         String password = passwordField.getText();
 

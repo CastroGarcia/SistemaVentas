@@ -103,7 +103,7 @@ public class MainController {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(VIEW_PATH + "view-login.fxml"));
             Stage stage = (Stage) contentArea.getScene().getWindow();
-            stage.setScene(new Scene(root, 460, 560));
+            stage.setScene(new Scene(root, 1000, 640));
             stage.setMinWidth(0);
             stage.setMinHeight(0);
             stage.sizeToScene();
