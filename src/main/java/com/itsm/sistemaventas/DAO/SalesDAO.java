@@ -1,5 +1,6 @@
 package com.itsm.sistemaventas.DAO;
 
+import com.itsm.sistemaventas.model.SaleDetails;
 import com.itsm.sistemaventas.model.Sales;
 
 import java.sql.Connection;
@@ -49,6 +50,67 @@ public class SalesDAO {
         } catch (SQLException e) {
             e.printStackTrace();
             return -1;
+        }
+    }
+
+    /**
+     * Registra una venta completa (cabecera + todos sus productos) en UNA transacción: o se guarda todo
+     * o no se guarda nada. Es lo que usa la ventana "Vender".
+     * <p>
+     * El trigger trg_sale_details_bi lanza "Stock insuficiente..." si algún producto no alcanza; en ese
+     * caso se hace rollback de la venta completa y se relanza la excepción para que la pantalla la muestre.
+     * El stock y el total los actualizan los triggers de sale_details.
+     *
+     * @return el sale_id generado
+     */
+    public int registerSaleWithDetails(Sales sale, List<SaleDetails> details) throws SQLException {
+        boolean autoCommit = conexion.getAutoCommit();
+        try {
+            conexion.setAutoCommit(false);
+
+            int saleId;
+            String saleSql = "INSERT INTO sales (customer_id, employee_id, status, payment_method) VALUES (?, ?, ?, ?)";
+            try (PreparedStatement ps = conexion.prepareStatement(saleSql, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setInt(1, sale.getCustomer_id());
+                ps.setInt(2, sale.getEmployee_id());
+                ps.setString(3, sale.getStatus());
+                ps.setString(4, sale.getPayment_method());
+                ps.executeUpdate();
+
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (!keys.next()) throw new SQLException("No se obtuvo el ID de la venta");
+                    saleId = keys.getInt(1);
+                }
+            }
+
+            String detailSql = "INSERT INTO sale_details (sale_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)";
+            try (PreparedStatement ps = conexion.prepareStatement(detailSql)) {
+                for (SaleDetails d : details) {
+                    ps.setInt(1, saleId);
+                    ps.setInt(2, d.getProduct_id());
+                    ps.setInt(3, d.getQuantity());
+                    ps.setBigDecimal(4, d.getUnit_price());
+                    ps.executeUpdate();
+                }
+            }
+
+            conexion.commit();
+            System.out.println("Venta completa registrada");
+            return saleId;
+
+        } catch (SQLException e) {
+            try {
+                conexion.rollback();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            throw e;
+        } finally {
+            try {
+                conexion.setAutoCommit(autoCommit);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
 

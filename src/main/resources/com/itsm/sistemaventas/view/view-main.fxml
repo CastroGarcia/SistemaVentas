@@ -39,6 +39,10 @@
                               styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
                     <userData><String fx:value="home"/></userData>
                 </ToggleButton>
+                <ToggleButton text="◉   Vender" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
+                    <userData><String fx:value="pos"/></userData>
+                </ToggleButton>
                 <ToggleButton text="▣   Productos" toggleGroup="$navGroup"
                               styleClass="nav-button" maxWidth="Infinity" onAction="#onNavigate">
                     <userData><String fx:value="product"/></userData>

@@ -1,0 +1,34 @@
+/* Estilos exclusivos de la ventana "Vender" (se suman a main.css) */
+
+.pos-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-border-color: #e4e6f2;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);
+}
+
+.pos-panel-title { -fx-text-fill: #232640; -fx-font-size: 15px; -fx-font-weight: bold; }
+
+.total-caption { -fx-text-fill: #7b8099; -fx-font-size: 12px; -fx-font-weight: bold; }
+.total-label   { -fx-text-fill: #232640; -fx-font-size: 34px; -fx-font-weight: bold; }
+
+.change-label { -fx-text-fill: #3d4260; -fx-font-size: 14px; -fx-font-weight: bold; }
+
+.btn-charge {
+    -fx-font-size: 16px;
+    -fx-padding: 14 18;
+    -fx-background-radius: 12;
+}
+.btn-charge:disabled { -fx-opacity: 0.45; }
+
+.btn-mini {
+    -fx-background-color: #eceefa;
+    -fx-text-fill: #5f66b8;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 5 12;
+    -fx-cursor: hand;
+}
+.btn-mini:hover { -fx-background-color: #e0e3f7; }

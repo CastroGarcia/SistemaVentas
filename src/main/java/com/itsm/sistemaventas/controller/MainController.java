@@ -27,6 +27,8 @@ public class MainController {
     @FXML private Label userNameLabel;
     @FXML private Label userRoleLabel;
 
+    private int employeeId = 0;   // empleado del usuario con sesión iniciada (el vendedor)
+
     @FXML
     public void initialize() {
         // Evita que al pulsar el botón activo se quede sin selección
@@ -40,7 +42,8 @@ public class MainController {
     }
 
     /** Lo llama LoginController después de iniciar sesión. */
-    public void setUser(String username, String role) {
+    public void setUser(String username, String role, int employeeId) {
+        this.employeeId = employeeId;
         userNameLabel.setText(username);
         userRoleLabel.setText(role);
         avatarLabel.setText(username.isEmpty() ? "?" : username.substring(0, 1).toUpperCase());
@@ -64,7 +67,14 @@ public class MainController {
             content = buildPlaceholder(section);
         } else {
             try {
-                content = FXMLLoader.load(url);
+                FXMLLoader loader = new FXMLLoader(url);
+                content = loader.load();
+
+                // La pantalla de caja necesita saber quién es el vendedor
+                Object controller = loader.getController();
+                if (controller instanceof PosController pos) {
+                    pos.setSeller(employeeId, userNameLabel.getText());
+                }
             } catch (IOException e) {
                 e.printStackTrace();
                 content = buildPlaceholder(section);
@@ -87,6 +97,7 @@ public class MainController {
     private String formatTitle(String section) {
         return switch (section) {
             case "home" -> "Inicio";
+            case "pos" -> "Vender";
             case "product" -> "Productos";
             case "category" -> "Categorías";
             case "customer" -> "Clientes";

@@ -53,17 +53,17 @@ public class LoginController {
             return;
         }
 
-        openMainWindow(user.getUsername(), user.getRole());
+        openMainWindow(user.getUsername(), user.getRole(), user.getEmployee_id());
     }
 
-    private void openMainWindow(String username, String role) {
+    private void openMainWindow(String username, String role, int employeeId) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/itsm/sistemaventas/view/view-main.fxml"));
             Parent root = loader.load();
 
             MainController controller = loader.getController();
-            controller.setUser(username, role);
+            controller.setUser(username, role, employeeId);
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
             stage.setScene(new Scene(root, 1100, 680));
