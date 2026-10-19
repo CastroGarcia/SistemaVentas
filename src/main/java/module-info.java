@@ -4,6 +4,7 @@ module com.itsm.sistemaventas {
 
     requires java.sql;
     requires mysql.connector.j;
+    requires jbcrypt;
 
     requires org.controlsfx.controls;
     requires net.synedra.validatorfx;
