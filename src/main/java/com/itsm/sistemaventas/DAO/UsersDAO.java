@@ -1,6 +1,8 @@
 package com.itsm.sistemaventas.DAO;
 
 import com.itsm.sistemaventas.model.Users;
+import com.itsm.sistemaventas.security.PasswordHasher;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -20,7 +22,7 @@ public class UsersDAO {
 
         try(PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setString(1, user.getUsername());
-            ps.setString(2, user.getPassword());
+            ps.setString(2, toStoredPassword(user.getPassword()));
             ps.setString(3, user.getRole());
             ps.setInt(4, user.getIs_active());
             ps.setInt(5, user.getEmployee_id());
@@ -68,7 +70,7 @@ public class UsersDAO {
 
         try(PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setString(1, users.getUsername());
-            ps.setString(2, users.getPassword());
+            ps.setString(2, toStoredPassword(users.getPassword()));
             ps.setString(3, users.getRole());
             ps.setInt(4, users.getIs_active());
             ps.setInt(5, users.getEmployee_id());
@@ -128,13 +130,13 @@ public class UsersDAO {
     }
 
     public Users login(String username, String password) {
-        String sql = "SELECT user_id, username, password, role, is_active, created_at, updated_at, last_login, employee_id FROM users WHERE username = ? AND password = ? AND is_active = 1";
+        // La contraseña no se compara en SQL: se busca al usuario activo y se verifica su hash BCrypt
+        String sql = "SELECT user_id, username, password, role, is_active, created_at, updated_at, last_login, employee_id FROM users WHERE username = ? AND is_active = 1";
 
         try (PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setString(1, username);
-            ps.setString(2, password);
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
+                if (rs.next() && PasswordHasher.verify(password, rs.getString("password"))) {
                     return new Users(
                             rs.getInt("user_id"),
                             rs.getString("username"),
@@ -164,6 +166,14 @@ public class UsersDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Valor que se guarda en users.password: cifra la contraseña si viene en texto plano.
+     * Si ya es un hash (al editar un usuario sin cambiarle la contraseña) se deja igual para no cifrarlo dos veces.
+     */
+    private String toStoredPassword(String password) {
+        return PasswordHasher.isHashed(password) ? password : PasswordHasher.hash(password);
     }
 
 }
