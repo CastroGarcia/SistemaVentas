@@ -2,6 +2,10 @@ package com.itsm.sistemaventas.controller;
 
 import com.itsm.sistemaventas.DAO.UsersDAO;
 import com.itsm.sistemaventas.database.ConexionDB;
+import com.itsm.sistemaventas.security.Action;
+import com.itsm.sistemaventas.security.Resource;
+import com.itsm.sistemaventas.security.Session;
+import com.itsm.sistemaventas.security.UiGuard;
 import com.itsm.sistemaventas.model.Users;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -16,6 +20,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -38,6 +43,9 @@ public class UsersController {
 
     @FXML private Label countLabel;
     @FXML private TextField searchField;
+    @FXML private Button newButton;
+    @FXML private Button editButton;
+    @FXML private Button deleteButton;
     @FXML private TableView<Users> usersTable;
     @FXML private TableColumn<Users, Integer> idColumn;
     @FXML private TableColumn<Users, String> usernameColumn;
@@ -53,6 +61,7 @@ public class UsersController {
 
     @FXML
     public void initialize() {
+        UiGuard.applyCrud(Resource.USERS, newButton, editButton, deleteButton);
         // Columnas (sin reflexión, así no hace falta tocar module-info)
         idColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getUser_id()));
         usernameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getUsername()));
@@ -144,6 +153,7 @@ public class UsersController {
 
     @FXML
     private void onNew() {
+        if (!Session.can(Resource.USERS, Action.CREATE)) return;
         Users newUser = showForm(null);
         if (newUser == null) return;
 
@@ -163,6 +173,7 @@ public class UsersController {
 
     @FXML
     private void onEdit() {
+        if (!Session.can(Resource.USERS, Action.UPDATE)) return;
         Users selected = usersTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Modificar", "Selecciona un usuario de la tabla.");
@@ -188,6 +199,7 @@ public class UsersController {
 
     @FXML
     private void onDelete() {
+        if (!Session.can(Resource.USERS, Action.DELETE)) return;
         Users selected = usersTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Eliminar", "Selecciona un usuario de la tabla.");

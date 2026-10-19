@@ -119,6 +119,39 @@ public class EmployeesDAO {
         return employees;
     }
 
+    /**
+     * Solo id, nombre, puesto y estado (sin salario ni contacto). Es lo único que pueden leer los roles
+     * vendedor y consulta (permiso por columna en la BD) y alcanza para los combos de empleado de Ventas.
+     */
+    public List<Employees> getBasicEmployees() {
+        List<Employees> employees = new ArrayList<>();
+        String sql = "SELECT employee_id, first_name, last_name, position, is_active "
+                + "FROM employees ORDER BY first_name, last_name";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                employees.add(new Employees(
+                        rs.getInt("employee_id"),
+                        rs.getString("first_name"),
+                        rs.getString("last_name"),
+                        rs.getString("position"),
+                        null,    // phone
+                        null,    // email
+                        "",      // hire_date
+                        null,    // salary
+                        rs.getInt("is_active"),
+                        ""       // updated_at
+                ));
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+
+        return employees;
+    }
+
     private Employees mapRow(ResultSet rs) throws SQLException {
         return new Employees(
                 rs.getInt("employee_id"),

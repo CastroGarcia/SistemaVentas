@@ -5,6 +5,10 @@ import com.itsm.sistemaventas.DAO.EmployeesDAO;
 import com.itsm.sistemaventas.DAO.SaleDetailsDAO;
 import com.itsm.sistemaventas.DAO.SalesDAO;
 import com.itsm.sistemaventas.database.ConexionDB;
+import com.itsm.sistemaventas.security.Action;
+import com.itsm.sistemaventas.security.Resource;
+import com.itsm.sistemaventas.security.Session;
+import com.itsm.sistemaventas.security.UiGuard;
 import com.itsm.sistemaventas.model.Customers;
 import com.itsm.sistemaventas.model.Employees;
 import com.itsm.sistemaventas.model.SaleDetails;
@@ -22,6 +26,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
@@ -46,6 +51,10 @@ public class SalesController {
 
     @FXML private Label countLabel;
     @FXML private TextField searchField;
+    @FXML private Button newButton;
+    @FXML private Button editButton;
+    @FXML private Button deleteButton;
+    @FXML private Button viewDetailsButton;
     @FXML private TableView<Sales> salesTable;
     @FXML private TableColumn<Sales, Integer> idColumn;
     @FXML private TableColumn<Sales, String> dateColumn;
@@ -61,6 +70,8 @@ public class SalesController {
 
     @FXML
     public void initialize() {
+        UiGuard.applyCrud(Resource.SALES, newButton, editButton, deleteButton);
+        UiGuard.showIf(viewDetailsButton, Resource.SALE_DETAILS, Action.VIEW);
         idColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getSale_id()));
         dateColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(formatDate(c.getValue().getSale_date())));
         customerColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getCustomer_name()));
@@ -151,6 +162,7 @@ public class SalesController {
 
     @FXML
     private void onNew() {
+        if (!Session.can(Resource.SALES, Action.CREATE)) return;
         FormData data = loadFormData();
         if (data == null) return;
 
@@ -184,6 +196,7 @@ public class SalesController {
 
     @FXML
     private void onEdit() {
+        if (!Session.can(Resource.SALES, Action.UPDATE)) return;
         Sales selected = salesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Modificar", "Selecciona una venta de la tabla.");
@@ -219,6 +232,7 @@ public class SalesController {
 
     @FXML
     private void onDelete() {
+        if (!Session.can(Resource.SALES, Action.DELETE)) return;
         Sales selected = salesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Eliminar", "Selecciona una venta de la tabla.");
@@ -252,6 +266,7 @@ public class SalesController {
     /** Muestra (solo lectura) los productos de la venta seleccionada. */
     @FXML
     private void onViewDetails() {
+        if (!Session.can(Resource.SALE_DETAILS, Action.VIEW)) return;
         Sales selected = salesTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Ver detalle", "Selecciona una venta de la tabla.");
@@ -313,7 +328,7 @@ public class SalesController {
     /** Devuelve null si falla la conexión. */
     private FormData loadFormData() {
         try (Connection con = ConexionDB.getConnection()) {
-            return new FormData(new CustomersDAO(con).getAllCustomers(), new EmployeesDAO(con).getAllEmployees());
+            return new FormData(new CustomersDAO(con).getAllCustomers(), new EmployeesDAO(con).getBasicEmployees());
         } catch (SQLException e) {
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Error", "No se pudo conectar a la base de datos.");

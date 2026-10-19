@@ -3,6 +3,8 @@ package com.itsm.sistemaventas.controller;
 import com.itsm.sistemaventas.DAO.UsersDAO;
 import com.itsm.sistemaventas.database.ConexionDB;
 import com.itsm.sistemaventas.model.Users;
+import com.itsm.sistemaventas.security.Role;
+import com.itsm.sistemaventas.security.Session;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -16,6 +18,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.PreparedStatement;
 
 public class LoginController {
 
@@ -54,6 +57,7 @@ public class LoginController {
         // TEMPORAL: acceso directo para ver el diseño (ver MODO_DISENO)
         if (MODO_DISENO) {
             String name = usernameField.getText().trim();
+            Session.start(0, 0, name.isEmpty() ? "admin" : name, "admin");
             openMainWindow(name.isEmpty() ? "admin" : name, "admin");
             return;
         }
@@ -67,11 +71,15 @@ public class LoginController {
         }
 
         Users user;
-        try (Connection con = ConexionDB.getConnection()) {
+        try (Connection con = ConexionDB.getLoginConnection()) {
             UsersDAO dao = new UsersDAO(con);
             user = dao.login(username, password);
 
             if (user != null) {
+                try (PreparedStatement ps = con.prepareStatement("SET @app_user = ?")) {
+                    ps.setString(1, user.getUsername());
+                    ps.executeUpdate();
+                }
                 dao.updateLastLogin(user.getUser_id());
             }
         } catch (SQLException e) {
@@ -84,6 +92,16 @@ public class LoginController {
             showError("Usuario o contraseña incorrectos.");
             return;
         }
+
+        // Un rol desconocido no tiene permisos ni usuario de BD: no se deja entrar
+        if (Role.fromDb(user.getRole()) == null) {
+            showError("Tu usuario tiene un rol no válido. Contacta al administrador.");
+            return;
+        }
+
+        // La sesión se guarda ANTES de abrir la ventana principal: ConexionDB la usa para elegir
+        // el usuario de BD del rol, y MainController la consulta al cargar.
+        Session.start(user.getUser_id(), user.getEmployee_id(), user.getUsername(), user.getRole());
 
         openMainWindow(user.getUsername(), user.getRole());
     }

@@ -3,6 +3,10 @@ package com.itsm.sistemaventas.controller;
 import com.itsm.sistemaventas.DAO.CategoriesDAO;
 import com.itsm.sistemaventas.DAO.ProductsDAO;
 import com.itsm.sistemaventas.database.ConexionDB;
+import com.itsm.sistemaventas.security.Action;
+import com.itsm.sistemaventas.security.Resource;
+import com.itsm.sistemaventas.security.Session;
+import com.itsm.sistemaventas.security.UiGuard;
 import com.itsm.sistemaventas.model.Categories;
 import com.itsm.sistemaventas.model.Products;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -18,6 +22,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -41,6 +46,9 @@ public class ProductsController {
 
     @FXML private Label countLabel;
     @FXML private TextField searchField;
+    @FXML private Button newButton;
+    @FXML private Button editButton;
+    @FXML private Button deleteButton;
     @FXML private TableView<Products> productsTable;
     @FXML private TableColumn<Products, Integer> idColumn;
     @FXML private TableColumn<Products, String> codeColumn;
@@ -57,6 +65,7 @@ public class ProductsController {
 
     @FXML
     public void initialize() {
+        UiGuard.applyCrud(Resource.PRODUCTS, newButton, editButton, deleteButton);
         idColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getProduct_id()));
         codeColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getCode()));
         nameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getName()));
@@ -160,6 +169,7 @@ public class ProductsController {
 
     @FXML
     private void onNew() {
+        if (!Session.can(Resource.PRODUCTS, Action.CREATE)) return;
         List<Categories> categories = loadCategoriesForForm();
         if (categories == null) return;
 
@@ -187,6 +197,7 @@ public class ProductsController {
 
     @FXML
     private void onEdit() {
+        if (!Session.can(Resource.PRODUCTS, Action.UPDATE)) return;
         Products selected = productsTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Modificar", "Selecciona un producto de la tabla.");
@@ -214,6 +225,7 @@ public class ProductsController {
 
     @FXML
     private void onDelete() {
+        if (!Session.can(Resource.PRODUCTS, Action.DELETE)) return;
         Products selected = productsTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             showAlert(Alert.AlertType.INFORMATION, "Eliminar", "Selecciona un producto de la tabla.");

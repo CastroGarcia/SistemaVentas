@@ -18,9 +18,9 @@
     </HBox>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Button text="+  Nuevo" styleClass="btn-primary" onAction="#onNew"/>
-        <Button text="Modificar" styleClass="btn-secondary" onAction="#onEdit"/>
-        <Button text="Eliminar" styleClass="btn-danger" onAction="#onDelete"/>
+        <Button fx:id="newButton" text="+  Nuevo" styleClass="btn-primary" onAction="#onNew"/>
+        <Button fx:id="editButton" text="Modificar" styleClass="btn-secondary" onAction="#onEdit"/>
+        <Button fx:id="deleteButton" text="Eliminar" styleClass="btn-danger" onAction="#onDelete"/>
         <Button text="↻  Actualizar" styleClass="btn-ghost" onAction="#onRefresh"/>
     </HBox>
 
