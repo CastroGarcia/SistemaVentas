@@ -138,9 +138,9 @@ public class EmployeesDAO {
                         rs.getString("last_name"),
                         rs.getString("position"),
                         null,    // phone
-                        null,          // email
-                        "",            // hire_date
-                        null,          // salary
+                        null,    // email
+                        "",      // hire_date
+                        null,    // salary
                         rs.getInt("is_active"),
                         ""       // updated_at
                 ));

@@ -18,9 +18,12 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.PreparedStatement;
 
 public class LoginController {
 
+    // TEMPORAL (solo mientras se trabaja el diseño): con true se entra a la ventana principal
+    // sin validar usuario/contraseña y sin conectarse a la BD. Poner en false para volver al login real.
     private static final boolean MODO_DISENO = false;
 
     @FXML private TextField usernameField;
@@ -51,6 +54,7 @@ public class LoginController {
 
     @FXML
     private void onLogin() {
+        // TEMPORAL: acceso directo para ver el diseño (ver MODO_DISENO)
         if (MODO_DISENO) {
             String name = usernameField.getText().trim();
             Session.start(0, 0, name.isEmpty() ? "admin" : name, "admin");
@@ -72,6 +76,10 @@ public class LoginController {
             user = dao.login(username, password);
 
             if (user != null) {
+                try (PreparedStatement ps = con.prepareStatement("SET @app_user = ?")) {
+                    ps.setString(1, user.getUsername());
+                    ps.executeUpdate();
+                }
                 dao.updateLastLogin(user.getUser_id());
             }
         } catch (SQLException e) {

@@ -14,6 +14,7 @@ public enum Role {
         this.label = label;
     }
 
+    /** Nombre en español para mostrar en pantalla. */
     public String getLabel() {
         return label;
     }
