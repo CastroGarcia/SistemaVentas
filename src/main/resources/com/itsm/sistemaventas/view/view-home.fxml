@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="10">
+    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+
+    <Label text="¡Bienvenido!" styleClass="page-title"/>
+    <Label fx:id="homeSubtitle" text="Tienes acceso total: administra usuarios, empleados, inventario y ventas."
+           styleClass="page-subtitle"/>
+
+    <Label text="Accesos rápidos" styleClass="section-title">
+        <VBox.margin><Insets top="18" bottom="4"/></VBox.margin>
+    </Label>
+
+    <FlowPane hgap="18" vgap="18">
+        <VBox fx:id="cardProducts" styleClass="card" spacing="6">
+            <Label text="Productos" styleClass="card-title"/>
+            <Label text="Inventario, precios y stock" styleClass="card-text"/>
+        </VBox>
+        <VBox fx:id="cardCategories" styleClass="card" spacing="6">
+            <Label text="Categorías" styleClass="card-title"/>
+            <Label text="Organiza tus productos" styleClass="card-text"/>
+        </VBox>
+        <VBox fx:id="cardCustomers" styleClass="card" spacing="6">
+            <Label text="Clientes" styleClass="card-title"/>
+            <Label text="Datos de contacto" styleClass="card-text"/>
+        </VBox>
+        <VBox fx:id="cardSales" styleClass="card" spacing="6">
+            <Label text="Ventas" styleClass="card-title"/>
+            <Label text="Registro de ventas" styleClass="card-text"/>
+        </VBox>
+        <VBox fx:id="cardSaleDetails" styleClass="card" spacing="6">
+            <Label text="Detalle de venta" styleClass="card-title"/>
+            <Label text="Productos de cada venta" styleClass="card-text"/>
+        </VBox>
+        <VBox fx:id="cardEmployees" styleClass="card" spacing="6">
+            <Label text="Empleados" styleClass="card-title"/>
+            <Label text="Personal y puestos" styleClass="card-text"/>
+        </VBox>
+        <VBox fx:id="cardUsers" styleClass="card" spacing="6">
+            <Label text="Usuarios" styleClass="card-title"/>
+            <Label text="Cuentas y roles de acceso" styleClass="card-text"/>
+        </VBox>
+    </FlowPane>
+</VBox>

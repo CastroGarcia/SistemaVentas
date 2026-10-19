@@ -1,0 +1,212 @@
+/* =====================================================
+   Login - diseño "Nexo" (Figma)
+   Paleta: indigo #4f46e5 / slate. Las clases llevan prefijo
+   para no chocar con las de main.css.
+   ===================================================== */
+
+.login-root {
+    -fx-background-color: #f1f5f9;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 24;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 24;
+    -fx-effect: dropshadow(gaussian, rgba(148,163,184,0.45), 40, 0.1, 0, 16);
+}
+
+/* ---------- Panel izquierdo (oscuro) ---------- */
+.hero-panel {
+    -fx-background-color:
+            #020617,
+            radial-gradient(center 100% 0%, radius 70%, rgba(79,70,229,0.30) 0%, rgba(79,70,229,0) 100%),
+            radial-gradient(center 0% 100%, radius 60%, rgba(14,165,233,0.14) 0%, rgba(14,165,233,0) 100%);
+    -fx-background-radius: 23 0 0 23, 23 0 0 23, 23 0 0 23;
+}
+
+.hero-logo {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-pref-width: 40;
+    -fx-pref-height: 40;
+    -fx-max-width: 40;
+    -fx-max-height: 40;
+}
+
+.hero-logo-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #4338ca;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.hero-brand {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.hero-pill {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255,255,255,0.10);
+    -fx-border-radius: 20;
+    -fx-padding: 6 12;
+}
+
+.pill-dot { -fx-fill: #34d399; }
+
+.hero-pill-text {
+    -fx-text-fill: #c7d2fe;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.hero-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-line-spacing: 2;
+}
+
+.hero-text {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 15px;
+    -fx-line-spacing: 5;
+}
+
+.hero-stat {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(255,255,255,0.10);
+    -fx-border-radius: 16;
+    -fx-padding: 14;
+}
+
+.stat-value { -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: bold; }
+.stat-label { -fx-text-fill: #64748b; -fx-font-size: 12px; }
+
+.hero-footer { -fx-text-fill: #475569; -fx-font-size: 12px; }
+
+/* ---------- Panel derecho (formulario) ---------- */
+.form-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 0 23 23 0;
+}
+
+.secure-pill {
+    -fx-background-color: #eef2ff;
+    -fx-background-radius: 20;
+    -fx-padding: 4 12;
+}
+
+.secure-pill-text {
+    -fx-text-fill: #4338ca;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.lock-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #4338ca;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.login-title {
+    -fx-text-fill: #020617;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+}
+
+.login-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Campos: 48px de alto, con espacio a la izquierda para el ícono */
+.login-input, .login-input-pw {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-padding: 0 14 0 44;
+    -fx-min-height: 48;
+    -fx-pref-height: 48;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* La contraseña deja sitio a la derecha para "Mostrar" */
+.login-input-pw { -fx-padding: 0 84 0 44; }
+
+.login-input:focused, .login-input-pw:focused {
+    -fx-border-color: #6366f1;
+    -fx-effect: dropshadow(three-pass-box, #e0e7ff, 6, 0.8, 0, 0);
+}
+
+.field-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #94a3b8;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #4f46e5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.link-button:hover { -fx-text-fill: #3730a3; }
+
+.login-error {
+    -fx-text-fill: #be123c;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.login-button {
+    -fx-background-color: #4f46e5;
+    -fx-background-radius: 12;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 48;
+    -fx-pref-height: 48;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(79,70,229,0.28), 14, 0.1, 0, 5);
+}
+.login-button:hover { -fx-background-color: #4338ca; }
+.login-button:pressed { -fx-background-color: #3730a3; }
+
+.arrow-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
