@@ -9,6 +9,10 @@
 ![MySQL](https://img.shields.io/badge/MySQL-Aiven-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-Wrapper-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 
+<br><br>
+
+<img src="src/main/resources/com/itsm/sistemaventas/images/login_screenshot.png" alt="Pantalla de inicio de sesión" width="800">
+
 </div>
 
 ---
