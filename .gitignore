@@ -5,6 +5,7 @@ target/
 .kotlin
 .gradle/
 out/
+src/main/resources/db.properties
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
