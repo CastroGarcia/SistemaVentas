@@ -41,6 +41,16 @@
                     </graphic>
                     <userData><String fx:value="home"/></userData>
                 </ToggleButton>
+                <ToggleButton text="Vender" toggleGroup="$navGroup"
+                              styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12" onAction="#onNavigate">
+                    <graphic>
+                        <StackPane styleClass="nav-icon-box">
+                            <SVGPath styleClass="nav-icon"
+                                     content="M6 2 L3 6 L3 20 A2 2 0 0 0 5 22 L19 22 A2 2 0 0 0 21 20 L21 6 L18 2 Z M3 6 L21 6 M16 10 A4 4 0 0 1 8 10"/>
+                        </StackPane>
+                    </graphic>
+                    <userData><String fx:value="sell"/></userData>
+                </ToggleButton>
                 <ToggleButton text="Productos" toggleGroup="$navGroup"
                               styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12" onAction="#onNavigate">
                     <graphic>

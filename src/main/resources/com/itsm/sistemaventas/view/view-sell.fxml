@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="rootBox" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.itsm.sistemaventas.controller.SellController" spacing="16">
+    <padding><Insets top="28" right="32" bottom="28" left="32"/></padding>
+
+    <!-- ============ ENCABEZADO: título + cliente ============ -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="Vender" styleClass="page-title"/>
+            <Label fx:id="sellerLabel" text="Vendedor:" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <VBox spacing="4">
+            <Label text="Cliente" styleClass="field-label"/>
+            <ComboBox fx:id="customerCombo" styleClass="input" prefWidth="300"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- ============ PRODUCTOS ============ -->
+        <VBox styleClass="panel" spacing="12" HBox.hgrow="ALWAYS" minWidth="380">
+            <Label text="Productos" styleClass="section-title"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Buscar por código o nombre (Enter agrega)"
+                           styleClass="search-field" HBox.hgrow="ALWAYS" onAction="#onSearchEnter"/>
+                <Label text="Cant." styleClass="field-label"/>
+                <TextField fx:id="quantityField" text="1" styleClass="input" prefWidth="70"
+                           alignment="CENTER" onAction="#onAddProduct"/>
+                <Button text="Agregar" styleClass="btn-primary" onAction="#onAddProduct"/>
+            </HBox>
+
+            <Label fx:id="errorLabel" styleClass="error-label" visible="false" managed="false" wrapText="true"/>
+
+            <TableView fx:id="productsTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="codeColumn" text="Código" minWidth="80" maxWidth="120"/>
+                    <TableColumn fx:id="nameColumn" text="Nombre" minWidth="150"/>
+                    <TableColumn fx:id="categoryColumn" text="Categoría" minWidth="100"/>
+                    <TableColumn fx:id="priceColumn" text="Precio" minWidth="80"/>
+                    <TableColumn fx:id="stockColumn" text="Stock" minWidth="55" maxWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- ============ CARRITO ============ -->
+        <VBox styleClass="panel" spacing="12" prefWidth="420" minWidth="380" maxWidth="460">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Carrito" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="itemsLabel" text="0 artículos" styleClass="page-subtitle"/>
+            </HBox>
+
+            <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="cartProductColumn" text="Producto" minWidth="120"/>
+                    <TableColumn fx:id="cartQtyColumn" text="Cant." minWidth="45" maxWidth="70"/>
+                    <TableColumn fx:id="cartPriceColumn" text="Precio" minWidth="75"/>
+                    <TableColumn fx:id="cartSubtotalColumn" text="Subtotal" minWidth="85"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="+1" styleClass="btn-secondary" onAction="#onIncrease"/>
+                <Button text="−1" styleClass="btn-secondary" onAction="#onDecrease"/>
+                <Button text="Quitar" styleClass="btn-secondary" onAction="#onRemove"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Vaciar" styleClass="btn-ghost" onAction="#onClear"/>
+            </HBox>
+
+            <VBox styleClass="cart-footer" spacing="6">
+                <Label text="TOTAL A PAGAR" styleClass="total-caption"/>
+                <Label fx:id="totalLabel" styleClass="total-amount"/>
+
+                <Label text="Forma de pago" styleClass="field-label">
+                    <VBox.margin><Insets top="6"/></VBox.margin>
+                </Label>
+                <ComboBox fx:id="paymentCombo" styleClass="input" maxWidth="Infinity"/>
+
+                <VBox fx:id="cashBox" spacing="6">
+                    <Label text="Efectivo recibido" styleClass="field-label">
+                        <VBox.margin><Insets top="4"/></VBox.margin>
+                    </Label>
+                    <TextField fx:id="cashField" promptText="Ej. 500" styleClass="input"/>
+                    <Label fx:id="changeLabel" styleClass="change-label" visible="false" managed="false"/>
+                </VBox>
+
+                <Label fx:id="cartErrorLabel" styleClass="error-label" visible="false" managed="false" wrapText="true"/>
+
+                <Button fx:id="checkoutButton" text="Cobrar" styleClass="btn-primary,btn-checkout"
+                        maxWidth="Infinity" disable="true" onAction="#onCheckout">
+                    <VBox.margin><Insets top="8"/></VBox.margin>
+                </Button>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

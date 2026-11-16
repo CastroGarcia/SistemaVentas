@@ -1,5 +1,6 @@
 package com.itsm.sistemaventas.DAO;
 
+import com.itsm.sistemaventas.model.SaleDetails;
 import com.itsm.sistemaventas.model.Sales;
 
 import java.sql.Connection;
@@ -49,6 +50,101 @@ public class SalesDAO {
         } catch (SQLException e) {
             e.printStackTrace();
             return -1;
+        }
+    }
+
+    /**
+     * Registra una venta completa (encabezado + todos sus detalles) en UNA sola transacción.
+     * <p>
+     * Todo se hace con la misma conexión y con auto-commit desactivado:
+     * <ol>
+     *   <li>INSERT en sales (el trigger no interviene todavía: total = 0).</li>
+     *   <li>INSERT de cada renglón en sale_details. Los triggers de la BD validan el stock, lo descuentan
+     *       y recalculan sales.total.</li>
+     *   <li>COMMIT si todo salió bien.</li>
+     * </ol>
+     * Si cualquier paso falla (stock insuficiente, producto inexistente, error de conexión...) se hace
+     * ROLLBACK: no queda ni la venta, ni sus detalles, ni ningún descuento de stock a medias.
+     * <p>
+     * A diferencia de registerSale / registerSaleDetail, este método NO se traga las excepciones: las
+     * relanza (después del rollback) para que la pantalla muestre el motivo real del fallo.
+     *
+     * @return el sale_id de la venta registrada
+     * @throws SQLException si la venta no se pudo registrar; en ese caso la BD quedó sin cambios
+     */
+    public int registerSaleWithDetails(Sales sale, List<SaleDetails> details) throws SQLException {
+        if (details == null || details.isEmpty()) {
+            throw new SQLException("La venta no tiene productos.");
+        }
+
+        String insertSale = "INSERT INTO sales (customer_id, employee_id, status, payment_method) VALUES (?, ?, ?, ?)";
+        String insertDetail = "INSERT INTO sale_details (sale_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)";
+
+        boolean autoCommit = conexion.getAutoCommit();
+        int isolation = conexion.getTransactionIsolation();
+        SaleDetails current = null;   // renglón que se está insertando, para indicar cuál falló
+
+        try {
+            conexion.setAutoCommit(false);   // inicia la transacción
+            // READ COMMITTED: la validación de stock del trigger ve el stock ya confirmado por otras ventas
+            conexion.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+
+            // 1. Encabezado
+            int saleId;
+            try (PreparedStatement ps = conexion.prepareStatement(insertSale, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setInt(1, sale.getCustomer_id());
+                ps.setInt(2, sale.getEmployee_id());
+                ps.setString(3, sale.getStatus());
+                ps.setString(4, sale.getPayment_method());
+                ps.executeUpdate();
+
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (!keys.next()) throw new SQLException("No se obtuvo el ID de la venta.");
+                    saleId = keys.getInt(1);
+                }
+            }
+
+            // 2. Detalles (los triggers descuentan el stock y recalculan el total)
+            try (PreparedStatement ps = conexion.prepareStatement(insertDetail)) {
+                for (SaleDetails d : details) {
+                    current = d;
+                    ps.setInt(1, saleId);
+                    ps.setInt(2, d.getProduct_id());
+                    ps.setInt(3, d.getQuantity());
+                    ps.setBigDecimal(4, d.getUnit_price());
+                    ps.executeUpdate();
+                }
+                current = null;
+            }
+
+            // 3. Todo salió bien: se confirma
+            conexion.commit();
+            System.out.println("Venta #" + saleId + " registrada con " + details.size() + " producto(s)");
+            return saleId;
+
+        } catch (SQLException e) {
+            // Algo falló: se deshace TODO lo hecho desde setAutoCommit(false)
+            try {
+                conexion.rollback();
+                System.out.println("ROLLBACK: la venta no se registró");
+            } catch (SQLException ex) {
+                e.addSuppressed(ex);
+            }
+
+            if (current != null) {
+                // Se agrega qué producto falló (el mensaje del trigger no lo incluye)
+                throw new SQLException(e.getMessage() + ": " + current.getProduct_code() + " – "
+                        + current.getProduct_name(), e.getSQLState(), e.getErrorCode(), e);
+            }
+            throw e;
+
+        } finally {
+            try {
+                conexion.setTransactionIsolation(isolation);
+                conexion.setAutoCommit(autoCommit);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
 
