@@ -1,5 +1,6 @@
 package com.itsm.sistemaventas.controller;
 
+import com.itsm.sistemaventas.security.Action;
 import com.itsm.sistemaventas.security.Resource;
 import com.itsm.sistemaventas.security.Role;
 import com.itsm.sistemaventas.security.Session;
@@ -10,6 +11,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
@@ -20,6 +24,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 
 public class MainController {
 
@@ -60,6 +65,11 @@ public class MainController {
     private boolean canOpen(String section) {
         return switch (section) {
             case "home" -> true;
+            // Vender registra venta + detalles, y necesita ver productos y clientes
+            case "sell" -> Session.can(Resource.SALES, Action.CREATE)
+                    && Session.can(Resource.SALE_DETAILS, Action.CREATE)
+                    && Session.canAccess(Resource.PRODUCTS)
+                    && Session.canAccess(Resource.CUSTOMERS);
             case "product" -> Session.canAccess(Resource.PRODUCTS);
             case "category" -> Session.canAccess(Resource.CATEGORIES);
             case "customer" -> Session.canAccess(Resource.CUSTOMERS);
@@ -169,6 +179,7 @@ public class MainController {
     private String formatTitle(String section) {
         return switch (section) {
             case "home" -> "Inicio";
+            case "sell" -> "Vender";
             case "product" -> "Productos";
             case "category" -> "Categorías";
             case "customer" -> "Clientes";
@@ -182,6 +193,17 @@ public class MainController {
 
     @FXML
     private void onLogout() {
+        // Confirmación antes de cerrar sesión (Sí / No)
+        ButtonType yes = new ButtonType("Sí", ButtonBar.ButtonData.YES);
+        ButtonType no = new ButtonType("No", ButtonBar.ButtonData.NO);
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "¿Seguro que deseas cerrar sesión?", yes, no);
+        confirm.setTitle("Cerrar sesión");
+        confirm.setHeaderText(null);
+        confirm.initOwner(contentArea.getScene().getWindow());
+
+        Optional<ButtonType> answer = confirm.showAndWait();
+        if (answer.isEmpty() || answer.get() != yes) return;   // No (o cerró el cuadro): se queda en la sesión
+
         try {
             Parent root = FXMLLoader.load(getClass().getResource(VIEW_PATH + "view-login.fxml"));
             Session.end();   // se borra el rol: ConexionDB vuelve al usuario de BD del login

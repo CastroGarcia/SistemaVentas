@@ -345,3 +345,28 @@
     -fx-shape: " ";
     -fx-padding: 0;
 }
+
+/* =====================================================
+   Pantalla Vender: paneles, carrito y cobro
+   ===================================================== */
+
+.panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+}
+
+.cart-footer {
+    -fx-border-color: #e2e8f0 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 0 0 0;
+}
+
+.total-caption { -fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold; }
+.total-amount { -fx-text-fill: #020617; -fx-font-size: 30px; -fx-font-weight: bold; }
+.change-label { -fx-text-fill: #047857; -fx-font-size: 13px; -fx-font-weight: bold; }
+
+.btn-checkout { -fx-padding: 13 16; -fx-font-size: 15px; }
+.btn-primary:disabled { -fx-opacity: 0.45; }
