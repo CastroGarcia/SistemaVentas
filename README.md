@@ -166,6 +166,6 @@ SistemaVentas/
 
 ## 👨‍💻 Autor
 
-Desarrollado por **Castro García** · [@CastroGarcia](https://github.com/CastroGarcia)
+Desarrollado por **EL REGRESO DEL TEAM INFERNO** · [@CastroGarcia](https://github.com/CastroGarcia) · [@DiegoGo789](https://github.com/DiegoGo789) · [@castillomata24124-web](https://github.com/castillomata24124-web)
 
 Proyecto con fines académicos.
