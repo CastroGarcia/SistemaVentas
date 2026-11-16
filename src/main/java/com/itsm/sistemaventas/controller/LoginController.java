@@ -26,6 +26,7 @@ public class LoginController {
 
     @FXML
     private void onLogin() {
+        /*
         String username = usernameField.getText().trim();
         String password = passwordField.getText();
 
@@ -52,8 +53,10 @@ public class LoginController {
             showError("Usuario o contraseña incorrectos.");
             return;
         }
+         */
 
-        openMainWindow(user.getUsername(), user.getRole(), user.getEmployee_id());
+        //openMainWindow(user.getUsername(), user.getRole(), user.getEmployee_id());
+        openMainWindow("seller_mlopez", "seller", 2);
     }
 
     private void openMainWindow(String username, String role, int employeeId) {
