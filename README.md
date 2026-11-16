@@ -11,7 +11,7 @@
 
 <br><br>
 
-<img src="/resources/images/login_screenshot.png" alt="Pantalla de inicio de sesión" width="800">
+<img src="src/main/resources/com/itsm/sistemaventas/images/login_screenshot.png" alt="Pantalla de inicio de sesión" width="800">
 
 </div>
 
