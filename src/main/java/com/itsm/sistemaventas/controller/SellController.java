@@ -601,6 +601,13 @@ public class SellController {
         if (error instanceof SQLException sql) {
             if ("45000".equals(sql.getSQLState())) {
                 reason = sql.getMessage();                       // SIGNAL del trigger (stock insuficiente)
+            } else if (sql.getErrorCode() == 3819) {
+                reason = "Stock insuficiente: otro cajero acaba de vender estas piezas.";   // CHECK stock >= 0
+            } else if (SalesDAO.isLockTimeout(sql)) {
+                reason = "Otro cajero está vendiendo el mismo producto y tardó demasiado en terminar. "
+                        + "Inténtalo de nuevo en unos segundos.";
+            } else if (SalesDAO.isDeadlock(sql)) {
+                reason = "El sistema estaba ocupado con otra venta del mismo producto. Inténtalo de nuevo.";
             } else if (sql.getSQLState() != null && sql.getSQLState().startsWith("08")) {
                 reason = "No se pudo conectar a la base de datos.";
             } else {
